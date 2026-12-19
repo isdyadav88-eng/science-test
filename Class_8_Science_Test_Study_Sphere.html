@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 8 Science Test | Study Sphere.ISD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+header{background:#172554;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+header h1{font-size:19px;margin:0}.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.subscribe{background:#ef4444;color:white;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:bold;font-size:14px}.timer{font-size:18px;font-weight:bold;background:#fff;color:#172554;padding:8px 13px;border-radius:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:14px;max-width:1400px;margin:auto}
+.panel{background:white;border-radius:12px;box-shadow:0 2px 10px #15213b12;padding:18px}
+.meta{color:#64748b;font-size:13px;margin-bottom:12px}.qtext{font-size:20px;line-height:1.5;margin:18px 0}
+.options{display:grid;gap:10px}.option{border:1px solid #cbd5e1;padding:12px;border-radius:9px;cursor:pointer;text-align:left;background:white;font-size:16px}
+.option:hover{background:#eff6ff}.option.selected{border:2px solid #2563eb;background:#dbeafe}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:bold}
+.primary{background:#2563eb;color:white}.secondary{background:#e2e8f0;color:#172033}.danger{background:#dc2626;color:white}
+.side h2{font-size:18px;margin:0 0 8px}.legend{font-size:12px;color:#64748b;line-height:1.8;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.qnum{padding:10px 0;background:#e2e8f0;color:#172033}.qnum.current{outline:3px solid #2563eb}.qnum.answered{background:#bbf7d0}.qnum.current.answered{outline:3px solid #2563eb}
+.progress{font-size:14px;margin:12px 0;color:#334155}
+.submit{width:100%;margin-top:16px;padding:13px}
+.result{display:none;margin-top:15px;padding:14px;background:#ecfdf5;border-radius:10px;line-height:1.6}
+.small{font-size:12px;color:#64748b}
+@media(max-width:800px){main{grid-template-columns:1fr}.side{order:-1}.grid{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><h1>Study Sphere.ISD · Class 8 Science Test</h1>
+ <a class="subscribe" href="https://youtube.com/@isl.isd.ishant?si=tooc4JW7mnlA8EHT" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a></div>
+ <div class="timer" id="timer" style="display:none">65:00</div>
+</header>
+<section id="welcome" class="panel" style="max-width:760px;margin:42px auto;padding:30px;text-align:center">
+ <div style="font-size:14px;letter-spacing:2px;color:#2563eb;font-weight:bold">STUDY SPHERE.ISD PRESENTS</div>
+ <h2 style="font-size:30px;margin:12px 0 8px">Class 8 Science Test</h2>
+ <p style="color:#64748b;line-height:1.6">Test your science knowledge with 50 multiple-choice questions.</p>
+ <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0">
+  <span style="background:#eff6ff;padding:9px 13px;border-radius:8px">50 Questions</span>
+  <span style="background:#eff6ff;padding:9px 13px;border-radius:8px">50 Marks</span>
+  <span style="background:#eff6ff;padding:9px 13px;border-radius:8px">65 Minutes</span>
+ </div>
+ <button class="primary" style="font-size:18px;padding:14px 30px" onclick="startQuiz()">Start Quiz</button>
+ <p class="small" style="margin-top:18px">Subscribe to Study Sphere.ISD using the button at the top.</p>
+</section>
+<main id="quizArea" style="display:none">
+<section class="panel">
+ <div class="meta" id="section">SECTION 1 · SUBJECTIVE SCIENCE</div>
+ <div class="meta" id="counter">Question 1 of 50</div>
+ <div class="qtext" id="question"></div>
+ <div class="options" id="options"></div>
+ <div class="controls">
+  <button class="secondary" onclick="previous()">← Previous</button>
+  <button class="secondary" onclick="clearAnswer()">Clear answer</button>
+  <button class="primary" onclick="next()">Save & Next →</button>
+ </div>
+ <p class="small">Select A, B, C or D. Your selections appear in the answer panel.</p>
+</section>
+<aside class="panel side">
+ <h2>Answer Sheet</h2>
+ <div class="legend">Tap any question number to jump to it.<br>Grey = unanswered · Green = answered · Blue outline = current</div>
+ <div class="progress" id="progress">Answered: 0 / 50</div>
+ <div class="grid" id="grid"></div>
+ <button class="danger submit" onclick="submitTest()">Submit Test</button>
+ <div class="result" id="result"></div>
+</aside>
+</main>
+<script>
+const questions = [
+["Which process is responsible for the spreading of perfume smell throughout a room?",["Condensation","Diffusion","Freezing","Sublimation"],1],
+["Which factor increases the rate of evaporation?",["Increasing humidity","Decreasing temperature","Increasing surface area","Decreasing wind speed"],2],
+["The SI unit of pressure is:",["Newton","Pascal","Joule","Watt"],1],
+["A body travels 150 metres in 30 seconds. Its average speed is:",["3 m/s","5 m/s","10 m/s","15 m/s"],1],
+["The angle of incidence is equal to the angle of reflection according to:",["Newton's law","Laws of reflection","Laws of refraction","Ohm's law"],1],
+["Which part of the human eye controls the amount of light entering it?",["Retina","Cornea","Iris","Optic nerve"],2],
+["Splitting of white light into seven colours is called:",["Reflection","Dispersion","Diffusion","Scattering"],1],
+["Which energy conversion takes place in an electric bulb?",["Light → Electrical","Electrical → Light and heat","Chemical → Mechanical","Heat → Chemical"],1],
+["The energy possessed by a moving object is:",["Potential energy","Kinetic energy","Chemical energy","Nuclear energy"],1],
+["Which instrument is used to measure electric current?",["Voltmeter","Ammeter","Thermometer","Barometer"],1],
+["Which material is a good electrical conductor?",["Rubber","Plastic","Copper","Wood"],2],
+["In a series circuit, if one bulb becomes disconnected:",["All bulbs continue glowing","All bulbs stop glowing","Only one bulb becomes brighter","Current increases"],1],
+["Which of the following is an example of a vertebrate?",["Earthworm","Cockroach","Fish","Snail"],2],
+["Which group of organisms prepares its own food through photosynthesis?",["Fungi","Green plants","Animals","Most bacteria"],1],
+["Which soil has the highest water-holding capacity?",["Sandy soil","Clayey soil","Gravel soil","Rocky soil"],1],
+["Which microorganism helps in nitrogen fixation in the root nodules of leguminous plants?",["Lactobacillus","Rhizobium","Plasmodium","Amoeba"],1],
+["Which blood cells help in fighting infections?",["Red blood cells","White blood cells","Platelets","Plasma"],1],
+["Which disease is caused by a deficiency of Vitamin C?",["Rickets","Scurvy","Night blindness","Beriberi"],1],
+["Which of the following diseases is caused by a virus?",["Tuberculosis","Malaria","Common cold","Typhoid"],2],
+["Which tissue transports water and minerals from roots to other parts of plants?",["Phloem","Xylem","Epidermis","Cambium"],1],
+["Food prepared by leaves is transported through:",["Xylem","Phloem","Stomata","Root hairs"],1],
+["Which of the following is an example of asexual reproduction?",["Fertilisation","Binary fission","Pollination","Seed formation"],1],
+["The fusion of male and female gametes is called:",["Germination","Fertilisation","Pollination","Budding"],1],
+["Which organisms are called primary producers in an ecosystem?",["Herbivores","Carnivores","Green plants","Decomposers"],2],
+["Organisms that break down dead plants and animals are:",["Producers","Decomposers","Consumers","Predators"],1],
+["Which of the following is generally the hardest naturally occurring substance?",["Iron","Diamond","Copper","Graphite"],1],
+["Which property allows metals to be drawn into thin wires?",["Malleability","Ductility","Brittleness","Sonority"],1],
+["Rusting of iron requires:",["Only oxygen","Only water","Oxygen and moisture","Nitrogen and sunlight"],2],
+["Which of the following is a chemical change?",["Melting of ice","Tearing paper","Burning of wood","Breaking glass"],2],
+["Which gas is a major contributor to global warming?",["Oxygen","Carbon dioxide","Helium","Hydrogen"],1],
+["Which of the following is a biodegradable waste?",["Plastic bottle","Glass","Vegetable peels","Aluminium can"],2],
+["The chemical symbol of carbon is:",["Ca","C","Co","Cr"],1],
+["Which form of carbon is used in pencil leads?",["Diamond","Graphite","Coal","Charcoal"],1],
+["The chemical formula of carbon dioxide is:",["CO","CO₂","C₂O","C₂O₂"],1],
+["Which property of carbon allows it to form long chains of atoms?",["Sublimation","Catenation","Evaporation","Condensation"],1],
+["Find the missing number: 2, 6, 12, 20, 30, ?",["36","40","42","44"],2],
+["A1, C3, E5, G7, ?",["H8","I9","J9","I8"],1],
+["Doctor : Hospital :: Teacher : ?",["Market","School","Court","Bank"],1],
+["If CAT is coded as DBU, then DOG will be coded as:",["EPH","EOG","FPH","DPH"],0],
+["A is the brother of B. B is the mother of C. How is A related to C?",["Father","Uncle","Brother","Grandfather"],1],
+["Ravi walks 5 km north, then 3 km east. In which direction is he from his starting point?",["North-West","South-East","North-East","South-West"],2],
+["Which statement shows the correct relationship?",["All dogs are animals, and all animals are living beings.","All animals are dogs.","All living beings are dogs.","Dogs and animals are completely unrelated."],0],
+["If + means × and × means −, then 8 + 4 × 6 = ?",["26","32","38","42"],0],
+["Rohan is 12th from the top and 18th from the bottom in a class. How many students are there?",["28","29","30","31"],1],
+["Which capital letter looks the same in a vertical mirror?",["F","G","A","R"],2],
+["Equal amounts of water are kept in two plates under identical conditions. One plate has a larger surface area. Which loses water faster?",["Smaller plate","Larger plate","Both at the same rate","Neither plate"],1],
+["Two identical bulbs are connected in parallel to a battery. If one bulb fuses, what happens to the other?",["It also stops glowing.","It continues glowing.","It becomes permanently damaged.","The battery stops working immediately."],1],
+["In the food chain Grass → Grasshopper → Frog → Snake, what may happen initially if frogs decrease significantly?",["Grasshoppers may increase.","Grass will disappear immediately.","Snakes will increase immediately.","Grasshoppers will become extinct."],0],
+["A person eats sufficient carbohydrates and fats but very little protein for a long period. Which function is most directly affected?",["Growth and tissue repair","Vision in dim light","Blood clotting only","Oxygen transport only"],0],
+["An iron nail is placed in blue copper sulphate solution. A reddish-brown deposit appears and the solution changes colour. Which conclusion is correct?",["No chemical reaction occurs.","Iron is more reactive than copper.","Copper is more reactive than iron.","Iron and copper have identical reactivity."],1]
+];
+const letters=["A","B","C","D"], answers=Array(50).fill(null);
+let current=0, remaining=65*60, submitted=false, quizStarted=false;
+function startQuiz(){
+ if(quizStarted)return;
+ quizStarted=true;
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("quizArea").style.display="grid";
+ document.getElementById("timer").style.display="block";
+ document.getElementById("timer").textContent="65:00";
+ render();
+ clock=setInterval(tick,1000);
+}
+function sectionName(i){return i<35?"SECTION 1 · SUBJECTIVE SCIENCE":i<45?"SECTION 2 · LOGICAL REASONING":"SECTION 3 · HOTS";}
+function render(){
+ const q=questions[current]; document.getElementById("section").textContent=sectionName(current);
+ document.getElementById("counter").textContent=`Question ${current+1} of 50`;
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("options").innerHTML=q[1].map((v,i)=>`<button class="option ${answers[current]===i?'selected':''}" onclick="choose(${i})"><b>${letters[i]}.</b> ${v}</button>`).join("");
+ document.getElementById("progress").textContent=`Answered: ${answers.filter(x=>x!==null).length} / 50`;
+ document.getElementById("grid").innerHTML=questions.map((_,i)=>`<button class="qnum ${answers[i]!==null?'answered':''} ${i===current?'current':''}" onclick="jump(${i})">${i+1}</button>`).join("");
+}
+function choose(i){if(submitted)return;answers[current]=i;render()}
+function jump(i){current=i;render()}
+function next(){if(current<49){current++;render()}}
+function previous(){if(current>0){current--;render()}}
+function clearAnswer(){answers[current]=null;render()}
+let clock;
+function submitTest(){
+ if(submitted)return;
+ if(!confirm("Submit your test now?"))return;
+ submitted=true;clearInterval(clock);
+ let score=0, correct=0, wrong=0, unanswered=0;
+ questions.forEach((q,i)=>{
+   if(answers[i]===null) unanswered++;
+   else if(answers[i]===q[2]) {score++;correct++;}
+   else wrong++;
+ });
+ document.getElementById("finalSummary").innerHTML =
+   `<b>Score: ${score} / 50</b><br>Correct: ${correct} &nbsp; | &nbsp; Incorrect: ${wrong} &nbsp; | &nbsp; Unanswered: ${unanswered}<br>Accuracy: ${Math.round(correct/50*100)}%`;
+ document.getElementById("reviewList").innerHTML = questions.map((q,i)=>{
+   const chosen=answers[i], isCorrect=chosen===q[2];
+   const bg=chosen===null?"#f1f5f9":isCorrect?"#dcfce7":"#fee2e2";
+   const status=chosen===null?"Not answered":isCorrect?"Correct":"Incorrect";
+   return `<div style="background:${bg};border-radius:9px;padding:12px;margin:9px 0;line-height:1.55">
+     <b>Q${i+1}. ${q[0]}</b><br>
+     Your answer: <b>${chosen===null?"Not answered":letters[chosen]+". "+q[1][chosen]}</b><br>
+     Correct answer: <b>${letters[q[2]]}. ${q[1][q[2]]}</b><br>
+     <b>${status}</b>
+   </div>`;
+ }).join("");
+ document.getElementById("resultsModal").style.display="block";
+}
+function retryTest(){
+ answers.fill(null);current=0;remaining=65*60;submitted=false;
+ document.getElementById("resultsModal").style.display="none";
+ document.getElementById("timer").textContent="65:00";
+ render();clock=setInterval(tick,1000);
+}
+function tick(){
+ if(submitted)return;
+ remaining--;
+ let m=Math.floor(remaining/60),s=remaining%60;
+ document.getElementById("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+ if(remaining<=0){alert("Time is over. Your test will be submitted.");submitTest();}
+}
+
+render();
+</script>
+
+<div id="resultsModal" style="display:none;position:fixed;inset:52px 0 0;background:#0f172acc;z-index:20;overflow:auto;padding:22px">
+ <div style="max-width:950px;margin:20px auto;background:white;border-radius:14px;padding:22px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <h2 style="margin:0">Class 8 Science Test – Result</h2><button class="primary" onclick="retryTest()">Retry Test</button>
+  </div>
+  <div id="finalSummary" style="margin:18px 0;padding:16px;background:#eff6ff;border-radius:10px;font-size:18px;line-height:1.8"></div>
+  <h3>Answer Review</h3><p class="small">Green = correct · Red = incorrect · Grey = unanswered</p>
+  <div id="reviewList"></div><button class="primary" style="margin-top:18px" onclick="retryTest()">Retry Test</button>
+ </div>
+</div>
+
+</body></html>
